@@ -1,0 +1,26 @@
+[
+  {
+    "day": "Día 45",
+    "title": "Repaso de Fisiología",
+    "date": "24 Oct 2024",
+    "img": "https://lh3.googleusercontent.com/aida-public/AB6AXuAgJQq1BPTztPpemnneQFcbTLzilNcdjbWD8mFBKkF0h8I=w500",
+    "description": "Relato reflexivo sobre la jornada académica y los desafíos encontrados.",
+    "tags": ["Fisiología", "Repaso", "Anatomía"]
+  },
+  {
+    "day": "Día 42",
+    "title": "Rotación por Emergencias",
+    "date": "21 Oct 2024",
+    "img": "https://lh3.googleusercontent.com/aida-public/AB6AXuBCPW2LZdLPx_PZmDiGrG1iWVm6n_mg8pI=w500",
+    "description": "Experiencia intensa en el servicio de emergencias, aprendizajes y lecciones.",
+    "tags": ["Emergencias", "Rotación", "Práctica clínica"]
+  },
+  {
+    "day": "Día 38",
+    "title": "El Dilema de Farmacología",
+    "date": "17 Oct 2024",
+    "img": "https://lh3.googleusercontent.com/aida-public/AB6AXuAlHUQWzFdovkCJYwNOrFCZzdJ1Kou2VwI=w500",
+    "description": "Reflexión sobre las dificultades en memorizar fármacos y estrategias que funcionan.",
+    "tags": ["Farmacología", "Estudio", "Técnicas"]
+  }
+]

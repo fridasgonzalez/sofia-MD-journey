@@ -150,9 +150,9 @@
                         <div class="hidden md:flex gap-lg items-center">
                             <Link to="/" class={`${isActive('/') ? 'text-primary border-b-2 border-primary font-bold' : 'text-on-surface-variant font-medium'} transition-all px-1`}>Inicio</Link>
                             <Link to="/especialidades" class={`${isActive('/especialidades') ? 'text-primary border-b-2 border-primary font-bold' : 'text-on-surface-variant font-medium'} transition-all px-1`}>Especialidades</Link>
-                            <Link to="/journey" class={`${isActive('/journey') ? 'text-primary border-b-2 border-primary font-bold' : 'text-on-surface-variant font-medium'} transition-all px-1`}>MD Journey</Link>
+                            <Link to="/journey" class={`${isActive('/journey') ? 'text-primary border-b-2 border-primary font-bold' : 'text-on-surface-variant font-medium'} transition-all px-1`}>Journey</Link>
                             <Link to="/recursos" class={`${isActive('/recursos') ? 'text-primary border-b-2 border-primary font-bold' : 'text-on-surface-variant font-medium'} transition-all px-1`}>Recursos</Link>
-                            <Link to="/aprende" class={`${isActive('/aprende') ? 'text-primary border-b-2 border-primary font-bold' : 'text-on-surface-variant font-medium'} transition-all px-1`}>Aprende Jugando</Link>
+                            <Link to="/aprende" class={`${isActive('/aprende') ? 'text-primary border-b-2 border-primary font-bold' : 'text-on-surface-variant font-medium'} transition-all px-1`}>Aprende</Link>
                             <Link to="/formatos" class={`${isActive('/formatos') ? 'text-primary border-b-2 border-primary font-bold' : 'text-on-surface-variant font-medium'} transition-all px-1`}>Formatos</Link>
                         </div>
                         <div class="flex items-center gap-md">
@@ -189,8 +189,8 @@
                     <div class="max-w-container-max mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
                         <div class="lg:col-span-7 flex flex-col gap-md">
                             <h2 class="text-5xl font-bold text-on-surface leading-tight">Quien no cometio errores es porque jamas intento nada</h2>
-                            <p class="text-on-surface-variant text-lg max-w-xl">Accede a la bitácora de estudios, recursos y dinámicas de aprendizaje diseñadas para la formación médica actual.</p>
-                            <div class="flex items-center bg-surface-container-lowest border border-outline-variant p-2 rounded-xl shadow-sm focus-within:ring-2 focus-within:ring-primary focus-within:border-primary transition-all max-w-2xl mt-md">
+                            <p class="text-on-surface-variant text-lg max-w-xl">Accede a la bitácora de estudios, recursos y dinámicas de aprendizaje diseñadas para la formación médica actualizada.</p>
+                            <div class="flex items-center bg-surface-container-lowest border border-outline-variant p-2 rounded-xl shadow-sm focus-within:ring-2 focus-within:ring-primary">
                                 <span class="material-symbols-outlined ml-md text-outline">search</span>
                                 <input class="bg-transparent border-none focus:ring-0 w-full text-on-surface-variant px-md py-sm" placeholder="Buscar temas en mi journey..." type="text" />
                                 <button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-bold">Buscar</button>
@@ -244,7 +244,7 @@
                         </div>
                         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-md">
                             {['Cirugía', 'Medicina Interna', 'Pediatría', 'Ginecología', 'Traumatología'].map((name, i) => (
-                                <Link to="/especialidades" key={i} class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col items-center gap-md hover:shadow-md hover:border-primary transition-all group">
+                                <Link to="/especialidades" key={i} class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col items-center gap-md hover:shadow-lg transition-shadow">
                                     <div class="h-16 w-16 bg-secondary-container rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <span class="material-symbols-outlined text-primary text-3xl">
                                             {['cardiology', 'neurology', 'child_care', 'female', 'radiology'][i]}
@@ -264,7 +264,7 @@
                                 <h2 class="text-2xl font-bold text-on-surface mb-lg">Vida de Estudiante</h2>
                                 <div class="group relative overflow-hidden rounded-xl border border-outline-variant shadow-sm flex flex-col bg-surface-container-lowest h-[500px]">
                                     <div class="h-3/5 w-full overflow-hidden">
-                                        <div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style={{ backgroundImage: 'url(https://lh3.googleusercontent.com/aida-public/AB6AXuAkgg5_bSoaS06optdHGBdFsL3p9DC9QF70RlkCM3G8lQZCj0MHYDVz-b8hcHucKnygK40PLhxavkfypD-F5e5yGaWLYbeDQbihJflJXBOqivs8TPbFCCakiRY7jHd-bFDV7QgWLr8Jdfp9oYLgdKn0ev4K250OazQXXPVCN_3Z64Gl_rOk-nXybuPOhg_D2siDap5VYaHZiK-9nymv_fksDuaF-sdV1gURxenrGoyXEvSr7tG-OzdO)' }}></div>
+                                        <div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style={{ backgroundImage: 'url(https://lh3.googleusercontent.com/aida-public/AB6AXuBjoPnA3sD870uo0404rVM9OHYxQX8-LAD8ZnRr)' }}></div>
                                     </div>
                                     <div class="p-lg flex-1 flex flex-col justify-center">
                                         <div class="flex items-center gap-sm mb-sm">
@@ -310,71 +310,79 @@
             </div>
         );
 
-        const JourneyPage = () => (
-            <div className="pt-20">
-                <main class="max-w-container-max mx-auto px-gutter py-xl">
-                    <div class="max-w-3xl mx-auto mb-xl text-center md:text-left">
-                        <div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-md">
-                            <div>
-                                <h1 class="text-4xl font-bold text-primary mb-xs">MD Journey: Mi Camino al Internado</h1>
-                                <p class="text-xl text-on-surface-variant">Camino al Día 1: Reflexiones de un futuro médico.</p>
-                            </div>
-                            <div class="flex items-center gap-sm">
-                                <div class="h-12 w-12 rounded-full border-2 border-primary p-0.5">
-                                    <img alt="User" class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjoPnA3sD870uo0404rVM9OHYxQX8-LAD8ZnRrWCu1hUMKD7CSevD2J9WN3PtqMpCUISNArb-IcsJrRT2ouzJgMkJ56eeAsSQ7AlCBvhBsHkiveEFwcKF_9rt6qTNDc8ed9djzF32P9JvqWuL0cyRCJI0-a1ZeRlPJM_NxB97FHiwE_zFsfZZtzoe1hAfyWmN6RXshuw_1i7q6i4OlX_NyzablMJaPu2BpXOhSt0vMWcNz1CebgfIB" />
-                                </div>
-                                <div class="text-left">
-                                    <span class="block font-bold text-primary">Sofia Carranza</span>
-                                    <span class="block text-sm text-on-surface-variant">Estudiante</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="bg-surface-container-low p-md rounded-xl border border-outline-variant flex flex-col gap-sm">
-                            <div class="flex justify-between items-center">
-                                <span class="text-sm font-medium text-on-surface-variant">Progreso del Repaso General</span>
-                                <span class="font-bold text-primary">68%</span>
-                            </div>
-                            <div class="w-full bg-surface-container-highest rounded-full h-2">
-                                <div class="bg-primary h-2 rounded-full w-[68%] transition-all duration-1000 ease-out"></div>
-                            </div>
-                        </div>
-                    </div>
+        const JourneyPage = () => {
+            const [blogEntries, setBlogEntries] = useState([]);
 
-                    <div class="max-w-3xl mx-auto relative">
-                        <div class="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-0.5 timeline-line z-0"></div>
-                        <div class="space-y-xl relative z-10">
-                            {[
-                                { day: 'Día 45', title: 'Repaso de Fisiología', date: '24 Oct 2024', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAgJQq1BPTztPpemnneQFcbTLzilNcdjbWD9yL53NTssGkPAoJbaF0oj4oc3RgGlLPCm4Zq9DjZGEUFwYmTBNso1jtNORXPZH1zaOrI7Y42fvVEnlP5xjRdz9_zVOp7kgATrSo3UWkpMpfXaJBOBw3rcx1zP3puTS7ZgOAAgn0_iULtgVeCHILhmjHHY2x_07uXLhXd5oHIopiBQmlPPl02G8gZyThb5XSYngNb930Pl9R1GqjiQZ2V', tags: ['Cardiología', 'Fisiología'] },
-                                { day: 'Día 42', title: 'Rotación por Emergencias', date: '21 Oct 2024', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBCPW2LZdLPx_PZmDiGrG1iWVm6n_mg3f_cscZC3O8gbtRKLgkcPHIPrUOy6z-7REeII2Yq0WUVT-jsGdwoP2HHyQ1RIa5c4sJGDQiNpGH5dppkTEwvl4Dr2vEzTXYZ8zF5MmhZTOcYBM6YFcPbIZJPGPeXnIvL-qXjmzU-RpAk8hQEKHAR10A3vnxtWJ4BJR6TiGUd6nxHtq7aL_ysNnWgqHolhrHzG5oCWcFmDVuo1phWP0SsYRDB', tags: ['Urgencias'] },
-                                { day: 'Día 38', title: 'El Dilema de Farmacología', date: '17 Oct 2024', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAlHUQWzFdovkCJYwNOrFCZzdJ1Koulbp9LDe10GgYx7Tj3Tf5hxO_kPoB8qX8M80Rs8ba5lPc1Wyw-1G_Z1C0xX0i9tHZ8bxRayeY0KUny_hno-NKiYQcFod_-pQkAGzkUg4205X_Ch8sUgvbVKNCxummWXC3a1zqr001eLCNPDBriBFxRjtKsoui8l2y-uaCkpJc5fR9PpjDElz2WIXMlOEmgFd1YL6EU_IODDltTsUOMtpDGd6Md', tags: ['Farmacología'] }
-                            ].map((post, idx) => (
-                                <article key={idx} class={`relative flex flex-col ${idx % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} md:justify-between items-start md:items-center gap-md`}>
-                                    <div class="absolute left-4 md:left-1/2 md:-translate-x-1/2 w-4 h-4 rounded-full bg-primary ring-4 ring-background z-20"></div>
-                                    <div class={`hidden md:block w-[45%] ${idx % 2 === 0 ? 'text-right pr-lg' : 'text-left pl-lg'}`}>
-                                        <span class="text-sm font-bold text-primary-fixed bg-primary px-3 py-1 rounded-full">{post.date}</span>
+            useEffect(() => {
+                // Cargar las entradas del blog desde el archivo JSON
+                fetch('blog_entries.json')
+                    .then(response => response.json())
+                    .then(data => setBlogEntries(data))
+                    .catch(error => console.error('Error cargando blog:', error));
+            }, []);
+
+            return (
+                <div className="pt-20">
+                    <main class="max-w-container-max mx-auto px-gutter py-xl">
+                        <div class="max-w-3xl mx-auto mb-xl text-center md:text-left">
+                            <div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-md">
+                                <div>
+                                    <h1 class="text-4xl font-bold text-primary mb-xs">MD Journey: Mi Camino al Internado</h1>
+                                    <p class="text-xl text-on-surface-variant">Camino al Día 1: Reflexiones de un futuro médico.</p>
+                                </div>
+                                <div class="flex items-center gap-sm">
+                                    <div class="h-12 w-12 rounded-full border-2 border-primary p-0.5">
+                                        <img alt="User" class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjoPnA3sD870uo0404rVM9OHYxQX8-LAD8ZnRr" />
                                     </div>
-                                    <div class="ml-12 md:ml-0 md:w-[45%] bg-surface-container-lowest border border-outline-variant p-md rounded-xl shadow-sm hover:translate-x-2 transition-transform">
-                                        <header class="mb-sm">
-                                            <h2 class="text-lg font-bold text-on-surface">{post.day} - {post.title}</h2>
-                                            <time class="text-xs text-on-surface-variant italic">{post.date}</time>
-                                        </header>
-                                        <div class="mb-md aspect-video overflow-hidden rounded-lg">
-                                            <img alt="Entry" class="w-full h-full object-cover" src={post.img} />
-                                        </div>
-                                        <p class="text-sm text-on-surface-variant leading-relaxed mb-md">Relato reflexivo sobre la jornada académica y los desafíos encontrados.</p>
-                                        <div class="flex flex-wrap gap-xs">
-                                            {post.tags.map(tag => (
-                                                <span key={tag} class="px-2 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold">{tag}</span>
-                                            ))}
-                                        </div>
+                                    <div class="text-left">
+                                        <span class="block font-bold text-primary">Sofia Carranza</span>
+                                        <span class="block text-sm text-on-surface-variant">Estudiante</span>
                                     </div>
-                                </article>
-                            ))}
+                                </div>
+                            </div>
+                            <div class="bg-surface-container-low p-md rounded-xl border border-outline-variant flex flex-col gap-sm">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-on-surface-variant">Progreso del Repaso General</span>
+                                    <span class="font-bold text-primary">68%</span>
+                                </div>
+                                <div class="w-full bg-surface-container-highest rounded-full h-2">
+                                    <div class="bg-primary h-2 rounded-full w-[68%] transition-all duration-1000 ease-out"></div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </main>
-            </div>
-        );
+
+                        <div class="max-w-3xl mx-auto relative">
+                            <div class="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-0.5 timeline-line z-0"></div>
+                            <div class="space-y-xl relative z-10">
+                                {blogEntries.map((post, idx) => (
+                                    <article key={idx} class={`relative flex flex-col ${idx % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} md:justify-between items-start md:items-center gap-md`}>
+                                        <div class="absolute left-4 md:left-1/2 md:-translate-x-1/2 w-4 h-4 rounded-full bg-primary ring-4 ring-background z-20"></div>
+                                        <div class={`hidden md:block w-[45%] ${idx % 2 === 0 ? 'text-right pr-lg' : 'text-left pl-lg'}`}>
+                                            <span class="text-sm font-bold text-primary-fixed bg-primary px-3 py-1 rounded-full">{post.date}</span>
+                                        </div>
+                                        <div class="ml-12 md:ml-0 md:w-[45%] bg-surface-container-lowest border border-outline-variant p-md rounded-xl shadow-sm hover:translate-x-2 transition-transform">
+                                            <header class="mb-sm">
+                                                <h2 class="text-lg font-bold text-on-surface">{post.day} - {post.title}</h2>
+                                                <time class="text-xs text-on-surface-variant italic">{post.date}</time>
+                                            </header>
+                                            <div class="mb-md aspect-video overflow-hidden rounded-lg">
+                                                <img alt="Entry" class="w-full h-full object-cover" src={post.img} />
+                                            </div>
+                                            <p class="text-sm text-on-surface-variant leading-relaxed mb-md">{post.description}</p>
+                                            <div class="flex flex-wrap gap-xs">
+                                                {post.tags.map(tag => (
+                                                    <span key={tag} class="px-2 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold">{tag}</span>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </article>
+                                ))}
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            );
+        };
 
         const SpecialtiesPage = () => (
             <div className="pt-20">
@@ -391,7 +399,7 @@
                             { title: 'Pediatría', icon: 'child_care', count: '124', desc: 'Desarrollo infantil y neonatología.' },
                             { title: 'Medicina Interna', icon: 'stethoscope', count: '210', desc: 'Manejo de enfermedades complejas.' }
                         ].map((spec, i) => (
-                            <div key={i} class="specialty-card group relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest p-lg flex flex-col justify-between min-h-[300px] cursor-pointer">
+                            <div key={i} class="specialty-card group relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest p-lg flex flex-col justify-between">
                                 <div class="absolute top-0 right-0 p-lg text-primary/10 group-hover:text-primary/20 transition-colors">
                                     <span class="material-symbols-outlined text-[120px]" style={{ fontVariationSettings: '"FILL" 1' }}>{spec.icon}</span>
                                 </div>
@@ -424,7 +432,7 @@
                             <div class="flex flex-col md:flex-row justify-between items-end gap-md">
                                 <div>
                                     <h1 class="text-4xl font-bold text-primary mb-sm">Aprende Jugando</h1>
-                                    <p class="text-lg text-on-surface-variant max-w-2xl">Refuerza tus conocimientos médicos mediante distintas activivades diarias diseñadas para la retención a largo plazo.</p>
+                                    <p class="text-lg text-on-surface-variant max-w-2xl">Refuerza tus conocimientos médicos mediante distintas actividades diarias diseñadas para la retención a largo plazo.</p>
                                 </div>
                                 <div class="flex gap-sm">
                                     <div class="flex items-center gap-xs bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full text-xs font-bold">
@@ -450,18 +458,18 @@
                                 </div>
                                 <div class="perspective-1000 flex-grow group cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
                                     <div class={`flashcard-inner relative w-full h-[400px] ${isFlipped ? 'flipped' : ''}`}>
-                                        <div class="absolute inset-0 backface-hidden bg-surface-container-lowest rounded-xl border-2 border-outline-variant shadow-sm flex flex-col items-center justify-center p-xl text-center">
+                                        <div class="absolute inset-0 backface-hidden bg-surface-container-lowest rounded-xl border-2 border-outline-variant shadow-sm flex flex-col items-center justify-center">
                                             <span class="material-symbols-outlined text-primary text-5xl mb-md">medical_information</span>
-                                            <h3 class="text-2xl font-bold mb-md text-on-surface">¿Cuál es el signo clínico característico de la meningitis bacteriana que consiste en la flexión involuntaria de las rodillas al flexionar el cuello?</h3>
+                                            <h3 class="text-2xl font-bold mb-md text-on-surface">¿Cuál es el signo clínico característico de la meningitis bacteriana?</h3>
                                             <p class="text-on-surface-variant italic">Toca para revelar la respuesta</p>
                                         </div>
-                                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-primary-container text-on-primary-container rounded-xl flex flex-col items-center justify-center p-xl text-center">
+                                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-primary-container text-on-primary-container rounded-xl flex flex-col items-center justify-center">
                                             <span class="material-symbols-outlined text-4xl mb-md">check_circle</span>
                                             <h3 class="text-3xl font-bold mb-md">Signo de Brudzinski</h3>
-                                            <p class="text-sm opacity-90 max-w-md">La inflamación meníngea causa irritación de las raíces nerviosas; al flexionar el cuello, el paciente flexiona las rodillas para aliviar la tensión.</p>
+                                            <p class="text-sm opacity-90 max-w-md">La inflamación meníngea causa irritación de las raíces nerviosas; al flexionar el cuello, el paciente flexiona automáticamente las rodillas.</p>
                                             <div class="mt-xl flex gap-md">
                                                 <button class="bg-surface-container-lowest text-primary px-6 py-2 rounded-lg font-bold hover:scale-105 transition-transform">Lo sabía</button>
-                                                <button class="border border-surface-container-lowest text-surface-container-lowest px-6 py-2 rounded-lg font-bold hover:bg-white/10 transition-colors">Repasar luego</button>
+                                                <button class="border border-surface-container-lowest text-surface-container-lowest px-6 py-2 rounded-lg font-bold hover:bg-white/10 transition-colors">Quiero repasar</button>
                                             </div>
                                         </div>
                                     </div>
@@ -482,7 +490,7 @@
                                     </div>
                                     <div class="grid grid-cols-6 gap-xs mb-md p-sm bg-surface-container-lowest rounded-lg shadow-inner">
                                         {Array.from({ length: 24 }).map((_, i) => (
-                                            <div key={i} class={`aspect-square border rounded-sm ${i % 7 === 0 ? 'bg-primary-container/30 border-primary/30' : 'bg-surface-container-lowest border-outline-variant/30'}`}></div>
+                                            <div key={i} class={`aspect-square border rounded-sm ${i % 7 === 0 ? 'bg-primary-container/30 border-primary/30' : 'bg-surface-container-lowest border-outline-variant'}`}></div>
                                         ))}
                                     </div>
                                     <div class="space-y-sm mb-md flex-grow">
@@ -537,14 +545,14 @@
                             </h2>
                             <div class="space-y-md">
                                 <div class="bg-white/60 border-l-4 border-l-tertiary rounded-xl overflow-hidden flex flex-col md:flex-row h-32">
-                                    <div class="w-full md:w-32 bg-cover bg-center" style={{ backgroundImage: 'url(https://lh3.googleusercontent.com/aida-public/AB6AXuC0PXvB6sO0O_ndfkc31tLNPS1Ukyxwh2wf3PodPMbtNyTqD38C9srvdf4H71diFmxDPByGtWzZTSq0ZJVGciWAoWguNRlKMdsD6899rz2mBqbZpgPcfQCqUhGODSjggh-k_-7kDfZcg-RKy-atoIkbaaqvDxRkv4wOEYokJ7qLTZUKZmu6OCVIgqYaOnYgzQNqCHbuFCL-f1E6uLQeYxLMnCWGofQhPs3xdybVRV5svK1iJxq0ifh4)' }}></div>
+                                    <div class="w-full md:w-32 bg-cover bg-center" style={{ backgroundImage: 'url(https://lh3.googleusercontent.com/aida-public/AB6AXuC0PXvB6sO0O_ndfkc31tLNPS1Ukyx)' }}></div>
                                     <div class="p-4 flex flex-col justify-center">
                                         <h3 class="font-bold text-on-surface">Gestionando el Burnout</h3>
                                         <p class="text-xs text-on-surface-variant">Mantén límites claros entre estudio y descanso.</p>
                                     </div>
                                 </div>
                                 <div class="bg-white/60 border-l-4 border-l-primary rounded-xl overflow-hidden flex flex-col md:flex-row h-32">
-                                    <div class="w-full md:w-32 bg-cover bg-center" style={{ backgroundImage: 'url(https://lh3.googleusercontent.com/aida-public/AB6AXuB2N_vAhS_AwOOrknlq1sCcsxmcEYxVrWR7xVCugk5xUVRNH3gVAngGHem5hXSWG2t8Ht5wN7-kJgyVUyRBskA1i_ZMEPqCFF1IL1JAmx5MjLEADTxVFu3IodTCIVNucVhmsXAro3E8NyERsZE3GuRiVWEcOwCF08ztLKfhX5FFAA2hETLRykUxTpq2fWjjkuLkFC685MWKHU--0JbjunF9CF8O89NbXjajEbT_CK7XS0Quq5Hsd8JS)' }}></div>
+                                    <div class="w-full md:w-32 bg-cover bg-center" style={{ backgroundImage: 'url(https://lh3.googleusercontent.com/aida-public/AB6AXuB2N_vAhS_AwOOrknlq1sCcsxmcEYx)' }}></div>
                                     <div class="p-4 flex flex-col justify-center">
                                         <h3 class="font-bold text-on-surface">Sobreviviendo a la Guardia</h3>
                                         <p class="text-xs text-on-surface-variant">Logística, sueño y preparación de snacks.</p>
@@ -592,7 +600,7 @@
                                 <button class="border border-primary text-primary py-2 px-6 rounded-lg font-bold">Ver Ejemplo</button>
                             </div>
                         </div>
-                        <div class="w-full md:w-64 aspect-video rounded-lg bg-cover bg-center" style={{ backgroundImage: 'url(https://lh3.googleusercontent.com/aida-public/AB6AXuCz8cRYgm7gNGucJlYlcyERUKqOUHmlGpoOHzshE-Ct0OaBx5XyDZ-HnkQWV5ApxaHpcJYh3eIq0C4JvRo6g_bYPm7vfxMeTKxwvdlsLDCyP9IaVMKj2mLW7l8qwcn4JDTF2a9PNQHsccT7twK_9sKjR3BvAdThVLsKqifaZ_CO-ne2lZnzAo3GVH244yRNhMrZsdDV6iTwPGp6p81IwUIMKk8nn2cKxUBUgiVYluUPg6b9UHL46fJt)' }}></div>
+                        <div class="w-full md:w-64 aspect-video rounded-lg bg-cover bg-center" style={{ backgroundImage: 'url(https://lh3.googleusercontent.com/aida-public/AB6AXuCz8cRYgm7gNGucJlY)' }}></div>
                     </div>
                 </main>
             </div>
